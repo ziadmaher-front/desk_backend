@@ -54,10 +54,10 @@ export class Ticket extends BaseEntity {
   })
   classification: TicketClassification;
 
-  @Column()
+  @Column({ nullable: true })
   ticketOwner: string;
 
-  @Column()
+  @Column({ nullable: true })
   productName: string;
 
   @Column()
@@ -67,7 +67,7 @@ export class Ticket extends BaseEntity {
   serialNumber: string;
 
   @Column({ type: 'timestamp', nullable: true })
-  dateTime1: Date;
+  dateTime1: Date | null;
 
   @Column({ nullable: true })
   channel: string;
@@ -75,8 +75,14 @@ export class Ticket extends BaseEntity {
   @Column({ nullable: true })
   language: string;
 
+  @Column({ nullable: true })
+  category: string;
+
+  @Column({ nullable: true })
+  subcategory: string;
+
   @Column({ type: 'timestamp', nullable: true })
-  dueDate: Date;
+  dueDate: Date | null;
 
   @OneToMany(() => TicketComment, (comment) => comment.ticket)
   comments: TicketComment[];

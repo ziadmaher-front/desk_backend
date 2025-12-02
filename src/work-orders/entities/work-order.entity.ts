@@ -13,11 +13,18 @@ import { Request } from '../../requests/entities/request.entity';
 import { ServiceAppointment } from '../../service-appointments/entities/service-appointment.entity';
 import { WorkOrderService } from './work-order-service.entity';
 import { WorkOrderPart } from './work-order-part.entity';
+import { Part } from '../../parts/entities/part.entity';
 
 @Entity('work_orders')
 export class WorkOrder extends BaseEntity {
   @Column()
+  title: string;
+
+  @Column({ nullable: true })
   summary: string;
+
+  @Column({ nullable: true })
+  agent: string;
 
   @Column({
     type: 'enum',
@@ -27,21 +34,21 @@ export class WorkOrder extends BaseEntity {
   priority: TicketPriority;
 
   @Column({ type: 'timestamp', nullable: true })
-  dueDate: Date;
+  dueDate: Date | null;
 
-  @Column()
+  @Column({ nullable: true })
   currency: string;
 
   @Column('decimal', { precision: 10, scale: 4, nullable: true })
   exchangeRate: number;
 
-  @Column()
+  @Column({ nullable: true })
   company: string;
 
-  @Column()
+  @Column({ nullable: true })
   contact: string;
 
-  @Column()
+  @Column({ nullable: true })
   email: string;
 
   @Column({ nullable: true })
@@ -74,6 +81,13 @@ export class WorkOrder extends BaseEntity {
   ticket: Ticket;
 
   @Column('uuid', { nullable: true })
+  installationBaseId: string;
+
+  @ManyToOne(() => Part, { nullable: true })
+  @JoinColumn({ name: 'installationBaseId' })
+  installationBase: Part;
+
+  @Column('uuid', { nullable: true })
   parentWorkOrderId: string;
 
   @ManyToOne(() => WorkOrder, (workOrder) => workOrder.childWorkOrders, { nullable: true })
@@ -99,7 +113,7 @@ export class WorkOrder extends BaseEntity {
   @OneToMany(() => WorkOrderPart, (workOrderPart) => workOrderPart.workOrder)
   workOrderParts: WorkOrderPart[];
 
-  @Column()
+  @Column({ nullable: true })
   createdBy: string;
 }
 

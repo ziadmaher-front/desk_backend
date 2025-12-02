@@ -14,7 +14,20 @@ import { BillingStatus } from '../../common/enums/billing-status.enum';
 
 export class CreateWorkOrderDto {
   @IsString()
-  summary: string;
+  @IsNotEmpty()
+  title: string;
+
+  @IsUUID()
+  @IsNotEmpty()
+  ticketId: string;
+
+  @IsString()
+  @IsOptional()
+  summary?: string;
+
+  @IsString()
+  @IsOptional()
+  agent?: string;
 
   @IsEnum(TicketPriority)
   @IsOptional()
@@ -25,20 +38,24 @@ export class CreateWorkOrderDto {
   dueDate?: string;
 
   @IsString()
-  currency: string;
+  @IsOptional()
+  currency?: string;
 
   @IsNumber()
   @IsOptional()
   exchangeRate?: number;
 
   @IsString()
-  company: string;
+  @IsOptional()
+  company?: string;
 
   @IsString()
-  contact: string;
+  @IsOptional()
+  contact?: string;
 
   @IsEmail()
-  email: string;
+  @IsOptional()
+  email?: string;
 
   @IsString()
   @IsOptional()
@@ -65,8 +82,8 @@ export class CreateWorkOrderDto {
   billingStatus?: BillingStatus;
 
   @IsUUID()
-  @IsNotEmpty()
-  ticketId: string;
+  @IsOptional()
+  installationBaseId?: string;
 
   @IsUUID()
   @IsOptional()
@@ -77,6 +94,6 @@ export class CreateWorkOrderDto {
   requestId?: string;
 
   @IsString()
-  createdBy: string;
+  @IsOptional()
+  createdBy?: string;
 }
-
