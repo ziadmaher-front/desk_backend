@@ -44,10 +44,12 @@ export class CreateTicketDto {
   classification?: TicketClassification;
 
   @IsString()
-  ticketOwner: string;
+  @IsOptional()
+  ticketOwner?: string;
 
   @IsString()
-  productName: string;
+  @IsOptional()
+  productName?: string;
 
   @IsString()
   vendor: string;
@@ -66,6 +68,14 @@ export class CreateTicketDto {
   @IsString()
   @IsOptional()
   language?: string;
+
+  @IsString()
+  @IsOptional()
+  category?: string;
+
+  @IsString()
+  @IsOptional()
+  subcategory?: string;
 
   @IsDateString()
   @IsOptional()

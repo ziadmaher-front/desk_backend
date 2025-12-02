@@ -3,10 +3,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { WorkOrder } from './entities/work-order.entity';
 import { WorkOrderService } from './entities/work-order-service.entity';
 import { WorkOrderPart } from './entities/work-order-part.entity';
+import { WorkOrdersController } from './work-orders.controller';
+import { WorkOrdersService } from './work-orders.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([WorkOrder, WorkOrderService, WorkOrderPart])],
-  exports: [TypeOrmModule],
+  controllers: [WorkOrdersController],
+  providers: [WorkOrdersService],
+  exports: [TypeOrmModule, WorkOrdersService],
 })
 export class WorkOrdersModule {}
 

@@ -82,7 +82,7 @@ import { ActivitiesModule } from './activities/activities.module';
           Activity,
         ],
         synchronize: true,
-        logging: configService.get('NODE_ENV') === 'development',
+        //logging: configService.get('NODE_ENV') === 'development',
       }),
       inject: [ConfigService],
     }),
