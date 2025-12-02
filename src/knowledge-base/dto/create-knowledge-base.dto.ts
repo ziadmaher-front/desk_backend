@@ -1,24 +1,44 @@
-import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsArray,
+  IsIn,
+} from 'class-validator';
 
 export class CreateKnowledgeBaseDto {
   @IsString()
   @IsNotEmpty()
-  articleTitle: string;
-
-  @IsString()
-  @IsNotEmpty()
-  category: string;
-
-  @IsString()
-  @IsOptional()
-  status?: string;
+  title: string;
 
   @IsString()
   @IsNotEmpty()
   content: string;
 
   @IsString()
-  @IsNotEmpty()
-  author: string;
+  @IsOptional()
+  summary?: string;
+
+  @IsString()
+  @IsOptional()
+  @IsIn([
+    'Technical Issue',
+    'Billing',
+    'Installation',
+    'Training',
+    'General Inquiry',
+    'Other',
+  ])
+  category?: string;
+
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  tags?: string[];
+
+  @IsString()
+  @IsOptional()
+  @IsIn(['Draft', 'Published'])
+  status?: string;
 }
 

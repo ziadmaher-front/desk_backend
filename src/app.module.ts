@@ -7,6 +7,7 @@ import { AppService } from './app.service';
 // Entities
 import { Service } from './services/entities/service.entity';
 import { Part } from './parts/entities/part.entity';
+import { InstallationBase } from './parts/entities/installation-base.entity';
 import { Tax } from './taxes/entities/tax.entity';
 import { FieldAgent } from './field-agents/entities/field-agent.entity';
 import { Ticket } from './tickets/entities/ticket.entity';
@@ -23,6 +24,7 @@ import { WorkOrderPart } from './work-orders/entities/work-order-part.entity';
 import { ServiceAppointment } from './service-appointments/entities/service-appointment.entity';
 import { ServiceReport } from './service-reports/entities/service-report.entity';
 import { ScheduleMaintenance } from './schedule-maintenance/entities/schedule-maintenance.entity';
+import { MaintenanceContract } from './schedule-maintenance/entities/maintenance-contract.entity';
 import { TimeSheet } from './time-sheets/entities/time-sheet.entity';
 import { KnowledgeBase } from './knowledge-base/entities/knowledge-base.entity';
 import { Activity } from './activities/entities/activity.entity';
@@ -61,6 +63,7 @@ import { ActivitiesModule } from './activities/activities.module';
         entities: [
           Service,
           Part,
+          InstallationBase,
           Tax,
           FieldAgent,
           Ticket,
@@ -77,6 +80,7 @@ import { ActivitiesModule } from './activities/activities.module';
           ServiceAppointment,
           ServiceReport,
           ScheduleMaintenance,
+          MaintenanceContract,
           TimeSheet,
           KnowledgeBase,
           Activity,

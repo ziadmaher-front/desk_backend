@@ -7,6 +7,7 @@ import {
   IsNumber,
   IsObject,
   IsUUID,
+  IsNotEmpty,
 } from 'class-validator';
 import { TicketPriority } from '../../common/enums/ticket-priority.enum';
 import { BillingStatus } from '../../common/enums/billing-status.enum';
