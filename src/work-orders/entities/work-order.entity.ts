@@ -20,7 +20,7 @@ export class WorkOrder extends BaseEntity {
   @Column()
   title: string;
 
-  @Column()
+  @Column({ nullable: true })
   summary: string;
 
   @Column({ nullable: true })
@@ -36,19 +36,19 @@ export class WorkOrder extends BaseEntity {
   @Column({ type: 'timestamp', nullable: true })
   dueDate: Date | null;
 
-  @Column()
+  @Column({ nullable: true })
   currency: string;
 
   @Column('decimal', { precision: 10, scale: 4, nullable: true })
   exchangeRate: number;
 
-  @Column()
+  @Column({ nullable: true })
   company: string;
 
-  @Column()
+  @Column({ nullable: true })
   contact: string;
 
-  @Column()
+  @Column({ nullable: true })
   email: string;
 
   @Column({ nullable: true })
@@ -113,7 +113,7 @@ export class WorkOrder extends BaseEntity {
   @OneToMany(() => WorkOrderPart, (workOrderPart) => workOrderPart.workOrder)
   workOrderParts: WorkOrderPart[];
 
-  @Column()
+  @Column({ nullable: true })
   createdBy: string;
 }
 

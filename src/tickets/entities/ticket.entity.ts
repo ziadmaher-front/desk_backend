@@ -54,10 +54,10 @@ export class Ticket extends BaseEntity {
   })
   classification: TicketClassification;
 
-  @Column()
+  @Column({ nullable: true })
   ticketOwner: string;
 
-  @Column()
+  @Column({ nullable: true })
   productName: string;
 
   @Column()
