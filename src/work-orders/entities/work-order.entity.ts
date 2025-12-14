@@ -73,10 +73,10 @@ export class WorkOrder extends BaseEntity {
   })
   billingStatus: BillingStatus;
 
-  @Column('uuid')
+  @Column('uuid', { nullable: true })
   ticketId: string;
 
-  @ManyToOne(() => Ticket, (ticket) => ticket.workOrders)
+  @ManyToOne(() => Ticket, (ticket) => ticket.workOrders, { nullable: true })
   @JoinColumn({ name: 'ticketId' })
   ticket: Ticket;
 

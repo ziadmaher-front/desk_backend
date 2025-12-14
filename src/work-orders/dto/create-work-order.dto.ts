@@ -18,8 +18,8 @@ export class CreateWorkOrderDto {
   title: string;
 
   @IsUUID()
-  @IsNotEmpty()
-  ticketId: string;
+  @IsOptional()
+  ticketId?: string;
 
   @IsString()
   @IsOptional()

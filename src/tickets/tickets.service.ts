@@ -84,8 +84,38 @@ export class TicketsService {
   }> {
     const skip = (page - 1) * limit;
 
+    // Only load workOrders relation (not comments/activities) for list view
+    // Use select to limit fields from workOrders
     const [tickets, total] = await this.ticketRepository.findAndCount({
-      relations: ['workOrders', 'comments', 'activities'],
+      relations: ['workOrders'],
+      select: {
+        id: true,
+        createdAt: true,
+        updatedAt: true,
+        contactName: true,
+        accountName: true,
+        email: true,
+        phone: true,
+        subject: true,
+        description: true,
+        status: true,
+        priority: true,
+        classification: true,
+        ticketOwner: true,
+        productName: true,
+        vendor: true,
+        serialNumber: true,
+        dateTime1: true,
+        channel: true,
+        language: true,
+        category: true,
+        subcategory: true,
+        dueDate: true,
+        workOrders: {
+          id: true,
+          summary: true,
+        },
+      },
       skip,
       take: limit,
       order: {

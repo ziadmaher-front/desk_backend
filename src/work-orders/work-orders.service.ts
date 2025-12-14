@@ -91,10 +91,11 @@ export class WorkOrdersService {
   }> {
     const skip = (page - 1) * limit;
 
+    // Load only essential relations for list view
+    // Load nested relations only for calculations
     const [workOrders, total] = await this.workOrderRepository.findAndCount({
       relations: [
         'ticket',
-        'installationBase',
         'workOrderServices',
         'workOrderServices.service',
         'workOrderServices.tax',

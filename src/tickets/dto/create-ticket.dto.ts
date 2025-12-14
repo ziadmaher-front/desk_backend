@@ -19,7 +19,8 @@ export class CreateTicketDto {
   accountName?: string;
 
   @IsEmail()
-  email: string;
+  @IsOptional()
+  email?: string;
 
   @IsString()
   @IsOptional()
@@ -52,10 +53,12 @@ export class CreateTicketDto {
   productName?: string;
 
   @IsString()
-  vendor: string;
+  @IsOptional()
+  vendor?: string;
 
   @IsString()
-  serialNumber: string;
+  @IsOptional()
+  serialNumber?: string;
 
   @IsDateString()
   @IsOptional()
